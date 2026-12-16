@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Портфолио — сетевой инженер</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--text:#e8e8ee;--muted:#9aa0aa;--accent:#00e676;--warn:#ffab40;--crit:#ff5252}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 56px}
+header{padding:20px 0 14px;border-bottom:1px solid #242833}
+h1{margin:0 0 6px;font-size:30px}
+.role{color:var(--accent);font-weight:600;margin:0 0 8px}
+.meta{color:var(--muted);font-size:14px;word-break:break-word}
+h2{margin:30px 0 12px;font-size:21px;color:var(--accent)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid #242833;border-radius:14px;padding:14px}
+.card h3{margin:0 0 6px;font-size:17px}
+.tag{display:inline-block;font-size:12px;color:#0b0d10;background:var(--accent);border-radius:999px;padding:2px 9px;margin-bottom:8px;font-weight:700}
+.card p{margin:6px 0;color:var(--muted);font-size:14px}
+.card ul{margin:8px 0 0 18px;padding:0;font-size:14px}
+.stack{margin-top:10px;font-size:12px;color:#8fd9b0;border-top:1px dashed #2c3240;padding-top:8px}
+input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c3240;background:#12161c;color:var(--text);font-size:15px;margin:8px 0 14px}
+.note{background:#12161c;border-left:3px solid var(--crit);padding:12px 14px;border-radius:8px;color:#cfd4dc;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid #242833;text-align:left;font-size:14px}
+th{color:var(--accent)}
+.price{color:var(--warn);font-weight:700;white-space:nowrap}
+footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid #242833;padding-top:14px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Имя Фамилия</h1>
+<p class="role">Сетевой инженер • практический аудит безопасности локальных сетей и Wi-Fi</p>
+<p class="meta">Город: ваш город • Telegram: @ваш_ник • Email: ваш@email</p>
+</header>
+<h2>О себе</h2>
+<p>Студент МТУСИ по направлению «Сетевые технологии». Собираю и сопровождаю изолированные лабораторные стенды: сетевой пентест Windows, веб-уязвимости, Wi-Fi и hardware hacking на ESP32. Работаю только по договору и с письменного разрешения владельца инфраструктуры.</p>
+<div class="note">Все проекты выполнены на личном стенде или в учебных лабораториях. Публичные материалы не содержат реальных IP, MAC, паролей, хэшей и данных третьих лиц.</div>
+<h2>Проекты</h2>
+<input id="q" type="search" placeholder="Поиск по проектам и навыкам...">
+<div class="grid" id="projects">
+<article class="card" data-text="red team windows smb responder hashcat impacket">
+<span class="tag">Network / Windows</span>
+<h3>Red Team лаборатория</h3>
+<p>Изолированный стенд Kali + Windows 10.</p>
+<ul>
+<li>Разведка Nmap, перехват NTLM через Responder</li>
+<li>Оффлайн-восстановление пароля в Hashcat</li>
+<li>SMB-доступ с правами администратора</li>
+<li>Выгрузка SAM/LSA через Impacket, анализ браузерных профилей</li>
+</ul>
+<div class="stack">Kali, Nmap, Responder, Hashcat, NetExec, Impacket</div>
+</article>
+<article class="card" data-text="web burp dvwa portswigger sqli xss">
+<span class="tag">Web</span>
+<h3>Web Pentest стенд</h3>
+<p>Тренировочный контур для ручного тестирования.</p>
+<ul>
+<li>Burp Suite: Proxy, Repeater, Intruder, импорт CA, FoxyProxy</li>
+<li>DVWA в Docker: SQLi, XSS, загрузка файлов, обход логина</li>
+<li>Лаборатории PortSwigger Academy</li>
+</ul>
+<div class="stack">Burp Suite, Firefox, DVWA, Docker, PortSwigger</div>
+</article>
+<article class="card" data-text="esp32 hardware rf cc1101 nrf24 oled ky-040 bruce marauder">
+<span class="tag">Hardware / RF</span>
+<h3>ESP32-S3 N16R8</h3>
+<p>Портативный RF/BLE-инструмент на ESP32-S3.</p>
+<ul>
+<li>Прошивки Bruce и ESP32 Marauder, WebUI и COM-порт</li>
+<li>CC1101 433 МГц и NRF24 2.4 ГГц без пайки</li>
+<li>OLED SSD1306 по I2C и энкодер KY-040</li>
+<li>Правка brucePins.conf, диагностика I2C и конфликтов GPIO</li>
+</ul>
+<div class="stack">ESP32-S3, esptool, Bruce, Marauder, CC1101, NRF24, SSD1306, KY-040</div>
+</article>
+<article class="card" data-text="python nmap audit html report network">
+<span class="tag">Automation</span>
+<h3>Network Audit Toolkit</h3>
+<p>Скрипт аудита локальной сети с готовым отчётом.</p>
+<ul>
+<li>Nmap -sS -sV -O с выгрузкой в XML</li>
+<li>Разбор сервисов и риск-скоринг опасных портов</li>
+<li>HTML-отчёт с картой сети и рекомендациями</li>
+</ul>
+<div class="stack">Python, Nmap, lxml, Jinja2, HTML</div>
+</article>
+<article class="card" data-text="opsec tor macchanger proxychains">
+<span class="tag">OPSEC</span>
+<h3>OPSEC-профиль</h3>
+<p>Скрипты безопасной работы в сети.</p>
+<ul>
+<li>Смена MAC через macchanger</li>
+<li>Tor с мостами obfs4/snowflake, proxychains4</li>
+<li>Чек-листы возврата сети в исходное состояние</li>
+</ul>
+<div class="stack">Kali, macchanger, Tor, proxychains4, NetworkManager</div>
+</article>
+<article class="card" data-text="python file watcher debounce reload">
+<span class="tag">Tools</span>
+<h3>File Watcher</h3>
+<p>Наблюдение за файлами и авто-перезагрузка конфигов.</p>
+<ul>
+<li>Debounce изменений, логирование</li>
+<li>Авто-перезапуск сервиса при правке файлов</li>
+</ul>
+<div class="stack">Python, watchdog-подход, subprocess</div>
+</article>
+</div>
+<h2>Услуги для бизнеса</h2>
+<table>
+<thead><tr><th>Услуга</th><th>Стоимость</th></tr></thead>
+<tbody>
+<tr><td><b>Диагностика сетевого оборудования</b><br><span class="meta">Роутеры, коммутаторы, точки доступа: открытые порты, слабые пароли, базовые риски.</span></td><td class="price">от 3 000 ₽</td></tr>
+<tr><td><b>Аудит безопасности локальной сети (до 20 устройств)</b><br><span class="meta">Сканирование, поиск RDP/SMB/Telnet/Redis, карта сети и HTML-отчёт.</span></td><td class="price">от 7 000 ₽</td></tr>
+<tr><td><b>Проверка Wi-Fi</b><br><span class="meta">Настройки шифрования, гостевой доступ, слабые пароли и рекомендации.</span></td><td class="price">от 4 000 ₽</td></tr>
+<tr><td><b>Настройка мониторинга (Wazuh/Suricata)</b><br><span class="meta">Установка и базовая настройка алертов и журналов.</span></td><td class="price">от 10 000 ₽</td></tr>
+<tr><td><b>Консультация по закрытию уязвимостей</b><br><span class="meta">Разбор отчёта, приоритеты исправлений, бэкапы, VLAN, закрытие портов.</span></td><td class="price">от 1 500 ₽</td></tr>
+</tbody>
+</table>
+<p class="meta">Формат работы: договор, письменное разрешение владельца сети, отчёт с рисками и рекомендациями. Без доступа к чужим системам и запрещённых действий.</p>
+<footer>
+<p>Контакты: • GitHub github.com/Pleasemekick2</p>
+</footer>
+</div>
+<script>
+const q = document.getElementById('q');
+const cards = [...document.querySelectorAll('#projects .card')];
+q.addEventListener('input', () => {
+  const v = q.value.trim().toLowerCase();
+  cards.forEach(c => {
+    const txt = (c.dataset.text + ' ' + c.textContent).toLowerCase();
+    c.classList.toggle('hidden', v && !txt.includes(v));
+  });
+});
+</script>
+</body>
+</html>
